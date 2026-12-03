@@ -2,9 +2,8 @@
 
 The full visual catalog of **every in-app screen and Compose/SwiftUI preview**,
 mirrored here from each app's automated snapshot-test goldens. These are distinct
-from the locale marketing screenshots in the top-level locale folders
-(`en-US`, `cs`, `de-DE`, …) — those are curated App-Store assets; these are the
-exhaustive per-screen regression references.
+from the store and marketing screenshots in `ios/`, `android/` and `web/` (curated,
+per locale); these are the exhaustive per-screen regression references.
 
 ```
 app-snapshots/
@@ -19,18 +18,14 @@ against them on every PR:
 
 - **Android** — `our-wedding-android` → `app/src/test/screenshots/`
   (record with `./gradlew recordRoborazziDevDebug`)
-- **iOS** — `apple-single-spm` (SingleOne) → `Tests/*/__Snapshots__/`
+- **iOS** — `our-wedding-ios` → `LocalSPMs/SingleOne/Tests/*/__Snapshots__/`
   (recorded by the snapshot suites in record mode)
 
-This folder is a **read-only mirror** — don't edit images here. To refresh after
-re-recording, run the sync script in the relevant app repo:
+This folder is a **read-only mirror** — don't edit images here.
 
-```bash
-# Android
-tools/sync-snapshots.sh --commit
-# iOS
-scripts/sync-snapshots.sh --commit
-```
-
-(The screenshots repo is found at `../../Our-Wedding-Screenshots` by default;
-override with `SCREENSHOTS_REPO=/path/to/repo`.)
+- **Android** is published every night by the "Android · Nightly screenshots"
+  workflow of `our-wedding-android` (`fastlane/lib/nightly_screenshots.rb`,
+  `stage_snapshots`): it replaces `app-snapshots/android/` with the goldens
+  committed on `main`, so a re-recorded golden shows up here the next morning.
+- **iOS** is synced by hand: in `our-wedding-ios/LocalSPMs/SingleOne`, run
+  `SCREENSHOTS_REPO=/path/to/Our-Wedding-Screenshots scripts/sync-snapshots.sh --commit`.
