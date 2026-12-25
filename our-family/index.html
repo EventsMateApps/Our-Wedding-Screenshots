@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfaf5">
+  <title>Our Family · Screenshots</title>
+  <link rel="stylesheet" href="gallery.css">
+  <script defer src="gallery.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./">
+      <svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="1" y="1" width="38" height="38" rx="13" fill="#255642"/>
+        <circle cx="14" cy="14" r="5" fill="#ffdfad"/><circle cx="26" cy="17" r="4" fill="#f3a98a"/>
+        <path d="M7 29q0-9 7-9t7 9Z" fill="#ffdfad"/><path d="M21 29q0-7 5-7t6 7Z" fill="#f3a98a"/>
+      </svg>
+      Our Family
+    </a>
+    <a class="back" href="../">Our Wedding ↗</a>
+  </header>
+  <main>
+    <div class="top">
+      <h1 id="heading">App screenshots</h1>
+      <nav aria-label="Platform">
+        <button id="ios" type="button">iOS</button><button id="android" type="button">Android</button>
+      </nav>
+    </div>
+    <section class="controls">
+      <label><span id="langLabel">Language</span><select id="lang"></select></label>
+      <label><span id="deviceLabel">Device</span><select id="device"></select></label>
+      <span role="status" id="status"></span>
+    </section>
+    <div id="grid"></div>
+  </main>
+  <dialog aria-labelledby="caption">
+    <div class="tools">
+      <button id="previous" type="button" aria-label="Previous">←</button>
+      <strong id="caption"></strong>
+      <button id="next" type="button" aria-label="Next">→</button>
+      <a id="download" download>PNG ↓</a>
+      <button id="close" type="button" aria-label="Close">✕</button>
+    </div>
+    <img id="full" alt="">
+  </dialog>
+</body>
+</html>

@@ -2,11 +2,15 @@
 
 Unified screenshot gallery for **Events Mate** — iOS and Web marketing screenshots.
 
-Published automatically via GitHub Pages at: https://events-mate-apps.github.io/Our-Wedding-Screenshots/
+Published automatically via GitHub Pages at: https://eventsmateapps.github.io/Our-Wedding-Screenshots/
 
 The gallery (`index.html`) reads the repository tree at runtime via the GitHub API,
 so any newly pushed screenshots that follow the naming convention show up
 automatically — no manual edits required.
+
+## Our Family
+
+[Browse the localized iOS and Android gallery](https://eventsmateapps.github.io/Our-Wedding-Screenshots/our-family/). Each app publishes the results of its Fastlane UI tests under `our-family/{ios,android}/raw/{locale}/` and updates its own `gallery.json`. These captures use synthetic profiles. Keep this subtree separate from the Wedding jobs.
 
 ## Structure
 
